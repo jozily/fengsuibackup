@@ -255,6 +255,80 @@ __fengsui_before_hidden.installEvent()
 
 local fengsui_hebi = require "packages/fengsui/pkg/fengsui_hebi"
 
+-- ===== 残愠 v2（新版，集中写于合并版大 lua）=====
+-- 旧版残愠已存档为 fengsui_heg__canyunRemake（skills/fengsui_heg__canyun.lua）。
+-- 新版：死亡时游戏继续；杀死你的角色奖惩后变野心家；
+-- 为鏖战增加规则——野心家变更副将后失血、鏖战开始时所有野心家依次移除或变更副将。
+local __fengsui_canyun_v2 = (function()
+  local CH = require "packages.fengsui.hegemony_util"
+
+  local canyun = fk.CreateSkill {
+    name = "fengsui_heg__canyun",
+    tags = { Skill.Compulsory },
+  }
+
+  -- 鏖战规则技能：残愠生效后由 room:addSkill 挂到全局，对全体野心家生效
+  local canyunRule = fk.CreateSkill {
+    name = "#fengsui_canyun_rule&",
+  }
+
+  local function becomeWild(room, player)
+    if not player or player.dead then return false end
+    if player.general == "anjiang" then player:revealGeneral(false) end
+    if CH.isWildPlayer(player) then return false end
+    room:setPlayerMark(player, "__heg_wild", 1)
+    room:setPlayerProperty(player, "kingdom", "wild")
+    CH.wildChooseKingdom(player, player.general)
+    return true
+  end
+
+  -- 奖惩（fk.BuryVictim）后触发：杀死你的角色明置主将并变野心家，激活鏖战残愠规则
+  canyun:addEffect(fk.Deathed, {
+    global = true,
+    can_trigger = function(self, event, target, player)
+      return target == player and player:hasSkill(canyun.name, false, true)
+    end,
+    on_use = function(self, event, target, player, data)
+      local room = player.room
+      local killer = data.killer
+      if killer and killer ~= player then
+        if becomeWild(room, killer) then
+          room:setTag("__fengsui_canyun_rule_active", true)
+          room:addSkill(canyunRule.name)
+        end
+      end
+    end,
+  })
+
+  -- 鏖战新规则①：所有野心家变更副将后失去一点体力
+  canyunRule:addEffect(CH.GeneralTransformed, {
+    global = true,
+    can_trigger = function(self, event, target, player, data)
+      local room = player.room
+      return room:getTag("__fengsui_canyun_rule_active")
+        and data and not data.isMain
+        and target and target:isAlive() and CH.isWildPlayer(target)
+    end,
+    on_use = function(self, event, target, player, data)
+      target.room:loseHp(target, 1, canyun.name)
+    end,
+  })
+
+  Fk:loadTranslationTable {
+    ["fengsui_heg__canyun"] = "残愠",
+    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后变为野心家且鏖战增加新的规则：野心家变更副将后失去一点体力。鏖战开始时，所有野心家依次选择移除或变更副将。",
+    ["#fengsui_canyun_rule&"] = "残愠规则",
+    ["@[:]__fengsui_canyun_banner"] = "",
+    ["FengsuiCanyunActive"] = "<font color='#9D00FF'><b>【残愠】</b></font>",
+    ["#fengsui_canyun_choice"] = "残愠：请选择移除副将或变更副将（变更副将后失去一点体力）",
+    ["fengsui_canyun_remove"] = "移除副将",
+    ["fengsui_canyun_change"] = "变更副将",
+  }
+
+  fengsui_hebi:loadSkillSkels({ canyun, canyunRule })
+  return true
+end)()
+
 local fengsui_cards = require "packages/fengsui/pkg/fengsui_cards"
 local fengsui_liwu = require "packages/fengsui/pkg/fengsui_liwu"
 local fengsui_shiyi = require "packages/fengsui/pkg/fengsui_shiyi"
@@ -1438,6 +1512,74 @@ local function gateFuliEvent()
   end
 end
 
+-- 残愠：持有者死亡时“游戏继续”。
+-- 胜负判定在 fk.GameOverJudge（先于奖惩 fk.BuryVictim 与 fk.Deathed），
+-- 一旦判出赢家 room:gameOver 会 coroutine.yield 中断，后面的奖惩、变野心家
+-- 都来不及执行。core 的 game_rule 与国战 heg_rule 各有一个 GameOverJudge
+-- 效果，这里把两处的 triggerable 都包一层：死者持有残愠时直接返回 false，
+-- 让本次死亡不触发胜负判定，流程才能走到奖惩再走到变野心家。
+local function guardCanyunGameOver()
+  for _, skillName in ipairs({ "game_rule", "heg_rule" }) do
+    for _, effect in ipairs(collectTriggerEffects(skillName)) do
+      if effect.event == fk.GameOverJudge and not effect.__fengsui_canyun_over then
+        local orig = effect.triggerable
+        effect.triggerable = function(self, event, target, player, data)
+          if data and data.who and data.who:hasSkill("fengsui_heg__canyun", false, true) then
+            fk.qInfo("[fengsui-overrides] 残愠：拦截 " .. skillName .. " 胜负判定，游戏继续")
+            return false
+          end
+          if orig then return orig(self, event, target, player, data) end
+          return true
+        end
+        effect.__fengsui_canyun_over = true
+      end
+    end
+  end
+end
+
+-- 残愠：鏖战动画放完后播紫色火焰特效 + 左上角鏖战旁【残愠】紫色 mark，
+-- 然后所有野心家依次选择移除副将或变更副将。
+-- fengsui_effect 已 hook 了 H.enterBattleRoyalMode（播 aozhan 动画 + delay 2400），
+-- 这里再包一层，在官方进入鏖战（挂上鏖战技能）之后执行；仅当残愠规则已激活时触发。
+local function hookCanyunBattleRoyal()
+  local Heg = require "packages.hegemony.util"
+  if Heg._fengsuiCanyunBattleHook then return end
+  local origEnter = Heg.enterBattleRoyalMode
+  Heg.enterBattleRoyalMode = function(room)
+    origEnter(room)
+    if not room:getTag("__fengsui_canyun_rule_active") then return end
+
+    -- 紫色火焰特效（QML 随 fengsui_effect 包发布）
+    Pcall(function()
+      room:doSuperLightBox("packages/fengsui/pkg/fengsui_effect/qml/CanyunFlame.qml")
+      room:delay(2600)
+    end)
+
+    -- 左上角鏖战标识旁显示紫色【残愠】
+    room:setBanner("@[:]__fengsui_canyun_banner", "FengsuiCanyunActive")
+
+    -- 所有野心家依次选择：移除副将 / 变更副将（变更由规则①当场失血）
+    local CH = require "packages.fengsui.hegemony_util"
+    for _, p in ipairs(room:getAlivePlayers()) do
+      if p.dead then goto continue end
+      if CH.isWildPlayer(p) then
+        local choice = room:askToChoice(p, {
+          choices = { "fengsui_canyun_remove", "fengsui_canyun_change" },
+          skill_name = "fengsui_heg__canyun",
+          prompt = "#fengsui_canyun_choice",
+        })
+        if choice == "fengsui_canyun_remove" then
+          if CH.hasGeneral(p, true) then CH.removeGeneral(p, true) end
+        else
+          CH.transformGeneral(room, p, false, false, 1, "fengsui_heg__canyun")
+        end
+      end
+      ::continue::
+    end
+  end
+  Heg._fengsuiCanyunBattleHook = true
+end
+
 local function runAllOverrides()
   guardDoNotify()
   guardQiceInteraction()
@@ -1445,6 +1587,8 @@ local function runAllOverrides()
   overridePartWays()
   overrideFangziReveal()
   gateFuliEvent()
+  guardCanyunGameOver()
+  hookCanyunBattleRoyal()
   overrideSijian()
   overrideKylinBowPrompt()
   overrideBianfurenGender()
