@@ -1,5 +1,5 @@
 -- 余愠（贾褒）—— 原残愠旧版效果，独立为余愠技能
--- 锁定技，你死亡后，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，
+-- 锁定技，当你死亡后，游戏继续。杀死你的角色执行奖惩后明置主将，变为野心家。
 -- 所有野心家获得〖枯根〗并依次移除或变更副将。
 local H = require "packages.fengsui.hegemony_util"
 
@@ -61,7 +61,7 @@ yuyun:addEffect(fk.Deathed, {
 
 Fk:loadTranslationTable {
   ["fengsui_heg__yuyun"] = "余愠",
-  [":fengsui_heg__yuyun"] = "锁定技，你死亡后，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，然后所有野心家获得〖枯根〗并依次移除或变更副将。",
+  [":fengsui_heg__yuyun"] = "锁定技，当你死亡后，游戏继续。杀死你的角色执行奖惩后明置主将，变为野心家。然后所有野心家获得〖枯根〗并移除或变更副将。",
   ["#fengsui_yuyun_choice"] = "余愠：请选择移除副将或变更副将（变更副将后失去一点体力并摸两张牌）",
   ["fengsui_yuyun_remove"] = "移除副将",
   ["fengsui_yuyun_change"] = "变更副将",
