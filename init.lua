@@ -333,7 +333,7 @@ local __fengsui_canyun_v2 = (function()
 
   Fk:loadTranslationTable {
     ["fengsui_heg__canyun"] = "残愠",
-    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，且鏖战增加规则：野心家变更副将后失去一点体力。鏖战开始时或你死亡时鏖战已开启，所有野心家依次选择移除或变更副将。",
+    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，且鏖战增加规则：野心家变更副将后失去一点体力。鏖战开始时或你死亡时鏖战已开启，所有野心家依次移除或变更副将。",
     ["#fengsui_canyun_rule&"] = "残愠",
     ["@[:]__fengsui_canyun_banner"] = "",
     ["FengsuiCanyunActive"] = "<font color='#9D00FF'><b>【残愠】</b></font>",
