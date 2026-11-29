@@ -256,7 +256,7 @@ __fengsui_before_hidden.installEvent()
 local fengsui_hebi = require "packages/fengsui/pkg/fengsui_hebi"
 
 -- ===== 残愠 v2（新版，集中写于合并版大 lua）=====
--- 旧版残愠已存档为 fengsui_heg__canyunRemake（skills/fengsui_heg__canyun.lua）。
+-- 旧版残愠效果已独立为 fengsui_heg__yuyun 余愠（skills/fengsui_heg__yuyun.lua），挂于贾褒。
 -- 新版：死亡时游戏继续；杀死你的角色奖惩后变野心家；
 -- 为鏖战增加规则——野心家变更副将后失血、鏖战开始时所有野心家依次移除或变更副将。
 -- 前向声明：残愠特效函数（定义于文件后段），供死亡时鏖战已开启的场合调用
@@ -333,7 +333,7 @@ local __fengsui_canyun_v2 = (function()
 
   Fk:loadTranslationTable {
     ["fengsui_heg__canyun"] = "残愠",
-    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，且鏖战增加规则：野心家变更副将后失去一点体力。鏖战开始时或你死亡时鏖战已开启，所有野心家依次移除或变更副将。",
+    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续，杀死你的角色执行奖惩后明置主将并变为野心家。若此时已为或即将进入鏖战，所有野心家依次移除或变更副将，且鏖战中其变更副将后失去一点体力。",
     ["#fengsui_canyun_rule&"] = "残愠",
     ["@[:]__fengsui_canyun_banner"] = "",
     ["FengsuiCanyunActive"] = "<font color='#9D00FF'><b>【残愠】</b></font>",

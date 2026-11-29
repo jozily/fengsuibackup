@@ -1,5 +1,5 @@
 -- 枯根（残愠衍生）
--- 锁定技，你变更副将后失去一点体力值。
+-- 锁定技，你变更副将后失去一点体力并摸两张牌。
 local H = require "packages.fengsui.hegemony_util"
 
 local kugen = fk.CreateSkill {
@@ -17,12 +17,15 @@ kugen:addEffect(H.GeneralTransformed, {
   end,
   on_use = function(self, event, target, player, data)
     player.room:loseHp(player, 1, kugen.name)
+    if player:isAlive() then
+      player.room:drawCards(player, 2, kugen.name)
+    end
   end,
 })
 
 Fk:loadTranslationTable {
   ["fengsui_heg__kugen"] = "枯根",
-  [":fengsui_heg__kugen"] = "锁定技，你变更副将后失去一点体力值。",
+  [":fengsui_heg__kugen"] = "锁定技，你变更副将后失去一点体力并摸两张牌。",
 }
 
 return kugen
