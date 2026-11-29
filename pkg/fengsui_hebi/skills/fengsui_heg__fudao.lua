@@ -96,12 +96,28 @@ fudao:addEffect(fk.CardUseFinished, {
     local to = room:getPlayerById(data.extra_data.fengsui_heg__fudao_to)
     if player.dead or to.dead then return end
     -- 结算后目标获得此X张伤害牌（本回合进入弃牌堆的不同牌名伤害牌，至多X张）
+    -- 对方响应后当前牌可能仍在处理区、尚未进弃牌堆，故把本次使用的实体牌
+    -- 一并按不同牌名计入，避免响应导致少给或不给。
     local x = data.extra_data.fengsui_heg__fudao_x or 0
-    local ids = {}
+    local ids, names = {}, {}
     for _, id in ipairs(getDiscardDamageCards(room)) do
       if #ids >= x then break end
       if room:getCardArea(id) == Card.DiscardPile then
-        table.insert(ids, id)
+        local card = Fk:getCardById(id)
+        if not names[card.name] then
+          names[card.name] = true
+          table.insert(ids, id)
+        end
+      end
+    end
+    if #ids < x and data.card and data.card.is_damage_card then
+      for _, id in ipairs(room:getSubcardsByRule(data.card, { Card.Processing, Card.DiscardPile })) do
+        if #ids >= x then break end
+        local card = Fk:getCardById(id)
+        if not names[card.name] then
+          names[card.name] = true
+          table.insert(ids, id)
+        end
       end
     end
     if #ids > 0 then

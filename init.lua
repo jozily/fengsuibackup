@@ -259,6 +259,8 @@ local fengsui_hebi = require "packages/fengsui/pkg/fengsui_hebi"
 -- 旧版残愠已存档为 fengsui_heg__canyunRemake（skills/fengsui_heg__canyun.lua）。
 -- 新版：死亡时游戏继续；杀死你的角色奖惩后变野心家；
 -- 为鏖战增加规则——野心家变更副将后失血、鏖战开始时所有野心家依次移除或变更副将。
+-- 前向声明：残愠特效函数（定义于文件后段），供死亡时鏖战已开启的场合调用
+local canyunFxOnBanner
 local __fengsui_canyun_v2 = (function()
   local CH = require "packages.fengsui.hegemony_util"
 
@@ -268,8 +270,10 @@ local __fengsui_canyun_v2 = (function()
   }
 
   -- 鏖战规则技能：残愠生效后由 room:addSkill 挂到全局，对全体野心家生效
+  -- 锁定技，变更副将时静默失血，不再弹出「是否发动残愠」的二次确认
   local canyunRule = fk.CreateSkill {
     name = "#fengsui_canyun_rule&",
+    tags = { Skill.Compulsory },
   }
 
   local function becomeWild(room, player)
@@ -285,6 +289,9 @@ local __fengsui_canyun_v2 = (function()
   -- 奖惩（fk.BuryVictim）后触发：杀死你的角色明置主将并变野心家，激活鏖战残愠规则
   canyun:addEffect(fk.Deathed, {
     global = true,
+    -- 死亡时固定播第3句「吾虽今日身死……」，不播第1句「野心家们，到了清算的时刻了」；
+    -- 第1句改到鏖战开始时由 canyunFxOnBanner 手动播放。
+    audio_index = 3,
     can_trigger = function(self, event, target, player)
       return target == player and player:hasSkill(canyun.name, false, true)
     end,
@@ -295,6 +302,12 @@ local __fengsui_canyun_v2 = (function()
         if becomeWild(room, killer) then
           room:setTag("__fengsui_canyun_rule_active", true)
           room:addSkill(canyunRule.name)
+          -- 鏖战已开启时死亡：本次不会再触发 BattleRoyalDummy 的 setBanner，
+          -- 故在死亡当下直接播放残愠特效（fx_done 标记确保只播一次）。
+          if room:getBanner("@[:]BattleRoyalDummy") and type(canyunFxOnBanner) == "function" then
+            canyunFxOnBanner(room, "@[:]BattleRoyalDummy",
+              room:getBanner("@[:]BattleRoyalDummy"), function() end)
+          end
         end
       end
     end,
@@ -305,21 +318,26 @@ local __fengsui_canyun_v2 = (function()
     global = true,
     can_trigger = function(self, event, target, player, data)
       local room = player.room
-      return room:getTag("__fengsui_canyun_rule_active")
+      -- 必须是变更副将的野心家本人发动（自己对自己失血）。
+      -- 缺少 player == target 时，global 效果会被每个角色各遍历一次，
+      -- 导致对同一 target 重复失血 N 次。
+      return player == target
+        and room:getTag("__fengsui_canyun_rule_active")
         and data and not data.isMain
         and target and target:isAlive() and CH.isWildPlayer(target)
     end,
     on_use = function(self, event, target, player, data)
-      target.room:loseHp(target, 1, canyun.name)
+      player.room:loseHp(player, 1, canyun.name)
     end,
   })
 
   Fk:loadTranslationTable {
     ["fengsui_heg__canyun"] = "残愠",
-    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后变为野心家且鏖战增加新的规则：野心家变更副将后失去一点体力。鏖战开始时，所有野心家依次选择移除或变更副将。",
-    ["#fengsui_canyun_rule&"] = "残愠规则",
+    [":fengsui_heg__canyun"] = "锁定技，你死亡时，游戏继续。杀死你的角色执行奖惩后明置主将并变为野心家，且鏖战增加规则：野心家变更副将后失去一点体力。鏖战开始时或你死亡时鏖战已开启，所有野心家依次选择移除或变更副将。",
+    ["#fengsui_canyun_rule&"] = "残愠",
     ["@[:]__fengsui_canyun_banner"] = "",
     ["FengsuiCanyunActive"] = "<font color='#9D00FF'><b>【残愠】</b></font>",
+    [":FengsuiCanyunActive"] = "残愠已生效：鏖战中所有野心家角色变更副将后失去一点体力。",
     ["#fengsui_canyun_choice"] = "残愠：请选择移除副将或变更副将（变更副将后失去一点体力）",
     ["fengsui_canyun_remove"] = "移除副将",
     ["fengsui_canyun_change"] = "变更副将",
@@ -1539,45 +1557,110 @@ end
 
 -- 残愠：鏖战动画放完后播紫色火焰特效 + 左上角鏖战旁【残愠】紫色 mark，
 -- 然后所有野心家依次选择移除副将或变更副将。
--- fengsui_effect 已 hook 了 H.enterBattleRoyalMode（播 aozhan 动画 + delay 2400），
--- 这里再包一层，在官方进入鏖战（挂上鏖战技能）之后执行；仅当残愠规则已激活时触发。
-local function hookCanyunBattleRoyal()
-  local Heg = require "packages.hegemony.util"
-  if Heg._fengsuiCanyunBattleHook then return end
-  local origEnter = Heg.enterBattleRoyalMode
-  Heg.enterBattleRoyalMode = function(room)
-    origEnter(room)
-    if not room:getTag("__fengsui_canyun_rule_active") then return end
+-- 切入点是 room:setBanner("@[:]BattleRoyalDummy", ...)：官方国战与
+-- fengsui_mode 的 enterBattleRoyalMode 都会在这里挂鏖战标识；前者是
+-- hegemony.util 的公开函数，后者是模块内 local 函数（无法从外部 hook），
+-- 因此原来 hook enterBattleRoyalMode 只对官方模式生效，燎原之战从不触发。
+-- setBanner 有两份：服务端真实实例走 core.roombase 的 RoomBase.setBanner，
+-- ltk.server.room 的 Room 类只是 include 拷贝（测试/客户端用）。必须 hook
+-- core.roombase 才能命中真实对局；两份都包一层，哪份生效都可以。
+canyunFxOnBanner = function(self, name, value, origSetBanner)
+  origSetBanner(self, name, value)
+  -- 客户端也会加载本包，其 Room 没有这些服务端方法；直接返回，
+  -- 避免明置武将牌等 setBanner 调用在客户端报错并打断弹窗渲染。
+  if type(self.askToChoice) ~= "function" or type(self.getAlivePlayers) ~= "function"
+      or type(self.doSuperLightBox) ~= "function" then return end
+  if name ~= "@[:]BattleRoyalDummy" then return end
+  if not self:getTag("__fengsui_canyun_rule_active") then return end
+  if self:getTag("__fengsui_canyun_fx_done") then return end
+  self:setTag("__fengsui_canyun_fx_done", true)
+  fk.qInfo("[fengsui-overrides] 残愠：鏖战标识触发，播放紫色特效")
 
-    -- 紫色火焰特效（QML 随 fengsui_effect 包发布）
-    Pcall(function()
-      room:doSuperLightBox("packages/fengsui/pkg/fengsui_effect/qml/CanyunFlame.qml")
-      room:delay(2600)
-    end)
-
-    -- 左上角鏖战标识旁显示紫色【残愠】
-    room:setBanner("@[:]__fengsui_canyun_banner", "FengsuiCanyunActive")
-
-    -- 所有野心家依次选择：移除副将 / 变更副将（变更由规则①当场失血）
-    local CH = require "packages.fengsui.hegemony_util"
-    for _, p in ipairs(room:getAlivePlayers()) do
-      if p.dead then goto continue end
-      if CH.isWildPlayer(p) then
-        local choice = room:askToChoice(p, {
-          choices = { "fengsui_canyun_remove", "fengsui_canyun_change" },
-          skill_name = "fengsui_heg__canyun",
-          prompt = "#fengsui_canyun_choice",
-        })
-        if choice == "fengsui_canyun_remove" then
-          if CH.hasGeneral(p, true) then CH.removeGeneral(p, true) end
-        else
-          CH.transformGeneral(room, p, false, false, 1, "fengsui_heg__canyun")
-        end
+  -- 第1句台词「野心家们，到了清算的时刻了……」移到鏖战开始时播放，
+  -- 死亡触发时由 audio_index=3 固定播第3句，不再播这一句。
+  Pcall(function()
+    local CH0 = require "packages.fengsui.hegemony_util"
+    for _, p in ipairs(self:getAlivePlayers()) do
+      if CH0.isWildPlayer(p) then
+        p:broadcastSkillInvoke("fengsui_heg__canyun", 1)
+        break
       end
-      ::continue::
     end
+  end)
+
+  -- 紫色火焰特效（QML 随 fengsui_effect 包发布）
+  Pcall(function()
+    self:doSuperLightBox("packages/fengsui/pkg/fengsui_effect/qml/CanyunFlame.qml")
+    self:delay(2600)
+  end)
+
+  -- 左上角鏖战标识旁显示紫色【残愠】
+  -- 必须用 self:setBanner（ServerRoomBase 版本，会 doBroadcastNotify 到客户端）；
+  -- 用 origSetBanner 只改服务端 banners，客户端收不到通知，左上角不会显示紫色文本。
+  self:setBanner("@[:]__fengsui_canyun_banner", "FengsuiCanyunActive")
+
+  -- 所有野心家依次选择：移除副将 / 变更副将（变更由规则①当场失血）
+  local CH = require "packages.fengsui.hegemony_util"
+  for _, p in ipairs(self:getAlivePlayers()) do
+    if p.dead then goto continue end
+    if CH.isWildPlayer(p) then
+      local choice = self:askToChoice(p, {
+        choices = { "fengsui_canyun_remove", "fengsui_canyun_change" },
+        skill_name = "fengsui_heg__canyun",
+        prompt = "#fengsui_canyun_choice",
+      })
+      if choice == "fengsui_canyun_remove" then
+        if CH.hasGeneral(p, true) then CH.removeGeneral(p, true) end
+      else
+        CH.transformGeneral(self, p, false, false, 1, "fengsui_heg__canyun")
+      end
+    end
+    ::continue::
   end
-  Heg._fengsuiCanyunBattleHook = true
+end
+
+local function hookCanyunBattleRoyal()
+  -- 客户端也加载本包（需要翻译表 / QML），但没有 ServerPlayerBase。
+  -- 若继续 hook 客户端 Room.setBanner，明置武将牌等调用会触发残愠逻辑，
+  -- 客户端无 askToChoice/doSuperLightBox 而报 canyunfxonbanner 并打断弹窗。
+  if not _G.ServerPlayerBase then return end
+  -- 服务端真实实例：core.roombase 的 RoomBase
+  local okRB, RoomBase = pcall(require, "core.roombase")
+  if okRB and type(RoomBase) == "table" and type(RoomBase.setBanner) == "function"
+      and not RoomBase._fengsuiCanyunBannerHook then
+    local origSetBanner = RoomBase.setBanner
+    RoomBase.setBanner = function(self, name, value)
+      -- 旧版曾因 upvalue 为 nil 报「attempt to call a nil value in upvalue
+      -- 'canyunfxonbanner'」并打断 setBanner；这里先判空再调用，兜底走原方法。
+      if type(canyunFxOnBanner) == "function" then
+        canyunFxOnBanner(self, name, value, origSetBanner)
+      else
+        origSetBanner(self, name, value)
+      end
+    end
+    RoomBase._fengsuiCanyunBannerHook = true
+    fk.qInfo("[fengsui-overrides] 残愠：hook core.roombase.setBanner 完成")
+  end
+  -- ltk 侧兜底（客户端 / 测试环境）
+  local R
+  if Room then
+    R = Room
+  else
+    local ok, cls = pcall(require, "ltk.server.room")
+    if ok and type(cls) == "table" then R = cls end
+  end
+  if R and type(R.setBanner) == "function" and not R._fengsuiCanyunBannerHook then
+    local origSetBanner = R.setBanner
+    R.setBanner = function(self, name, value)
+      if type(canyunFxOnBanner) == "function" then
+        canyunFxOnBanner(self, name, value, origSetBanner)
+      else
+        origSetBanner(self, name, value)
+      end
+    end
+    R._fengsuiCanyunBannerHook = true
+    fk.qInfo("[fengsui-overrides] 残愠：hook Room.setBanner 完成")
+  end
 end
 
 local function runAllOverrides()
