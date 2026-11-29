@@ -20,7 +20,7 @@ caocen:addSkill("fengsui_heg__qingshang")
 local liuchen = General:new(extension, "fengsui_heg__liuchen", "shu", 4, 4)
 liuchen:addSkills { "fengsui_heg__zhanjue", "fengsui_heg__lieying" }
 
-local cuizhi = General:new(extension, "fengsui_heg__cuizhi", "shu", 3, 3, General.Female)
+local cuizhi = General:new(extension, "fengsui_heg__cuizhi", "shu", 4, 4, General.Female)
 cuizhi:addSkills { "fengsui_heg__ranlv", "fengsui_heg__juexun" }
 
 local wangfuren = General:new(extension, "fengsui_heg__wangfuren", "wu", 3, 3, General.Female)
@@ -780,11 +780,12 @@ Fk:loadTranslationTable{
   ["fengsui_heg__fuzhuRemake_use"] = "回合结束后其视为对你使用此牌",
   ["#fengsui_heg__fuzhuRemake-discard"] = "伏诛：请弃置%arg张牌",
   ["fengsui_heg__chenmeng"] = "谶梦",
-  [":fengsui_heg__chenmeng"] = "阵法技，与你同一队列角色的出牌阶段限一次，其可以观看牌堆顶或牌堆底X张牌并用一张牌替换牌堆顶或牌堆顶的牌（X为与其形成队列的角色数且至少为1）。",
-  ["#fengsui_heg__chenmeng-choice"] = "谶梦：选择立即执行的一项，回合结束时执行另一项",
-  ["fengsui_heg__chenmeng_discard"] = "弃置至少两张牌并获得标记",
-  ["fengsui_heg__chenmeng_exchange"] = "使用一个标记并将一张牌置于牌堆顶",
-  ["#fengsui_heg__chenmeng-discard"] = "谶梦：弃置至少两张牌",
+  [":fengsui_heg__chenmeng"] = "阵法技，与你同一队列角色的出牌阶段限一次，其可以观看牌堆顶/牌堆底X张牌并用一张牌替换牌堆顶/牌堆底的牌（X为与其形成队列的角色数且至少为1）。",
+  ["#fengsui_heg__chenmeng"] = "谶梦：观看牌堆顶/牌堆底X张牌并用一张牌替换",
+  ["fengsui_heg__chenmeng_top"] = "观看牌堆顶",
+  ["fengsui_heg__chenmeng_bottom"] = "观看牌堆底",
+  ["#fengsui_heg__chenmeng-side"] = "谶梦：选择观看哪一端",
+  ["#fengsui_heg__chenmeng-put"] = "谶梦：选择一张牌替换该端最外侧的牌",
   ["$fengsui_heg__fuzhu1"] = "这把匕首，就是为你准备的！",
   ["$fengsui_heg__fuzhu2"] = "忍耐已至极限，今日就要终结你！",
   ["$fengsui_heg__fuzhuRemake1"] = "这把匕首，就是为你准备的！",
@@ -1344,9 +1345,6 @@ Fk:loadTranslationTable{
   ["$fengsui_heg__canyun2"] = "父执晋柄，不能全其家；女承王门，终难释此愠。",
   ["$fengsui_heg__canyun3"] = "吾虽今日身死，定要让此怨永远萦绕汝心！",
   ["$fengsui_heg__canyun4"] = "母氏尚在永年，女魂先归泉下；此生未奉晨昏，唯余长恨。",
-  ["#fengsui_heg__chenmeng"] = "谶梦：选择一项立即执行，回合结束时执行另一项",
-  ["#fengsui_heg__chenmeng-mark"] = "谶梦：请选择要弃置的国战标记",
-  ["#fengsui_heg__chenmeng-exchange"] = "谶梦：请选择一张牌置于牌堆顶",
   ["#fengsui_heg__fenshuang-invoke"] = "纷霜：选择一名攻击范围内含有你的角色，令其对你造成1点伤害",
   ["#FenshuangTransfer"] = "受【%arg】影响，下一道作用于 %from 的军令改为由 %to 执行",
   ["#fengsui_heg__fudao-invoke"] = "覆倒：是否弃置所有手牌，令对 %dest 造成的伤害增加 %arg 点？",
