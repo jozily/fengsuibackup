@@ -54,33 +54,22 @@ aobi:addEffect(fk.TurnEnd, {
   on_use = function(self, _, _, player)
     local room = player.room
     local gained = "fengsui_heg__aobi_gained-turn"
-    local alive = room.alive_players
-    local max, min = -1, math.huge
-    for _, p in ipairs(alive) do
-      local n = p:getMark(gained)
-      max = math.max(max, n)
-      min = math.min(min, n)
+    -- 只统计本回合获得过牌的角色。
+    local withCards = table.filter(room.alive_players, function(p)
+      return p:getMark(gained) > 0
+    end)
+    if #withCards == 0 then return end
+    local min = math.huge
+    for _, p in ipairs(withCards) do
+      min = math.min(min, p:getMark(gained))
     end
-    -- 本回合无人获得牌时不存在「获得牌最多/最少的角色」，不结算。
-    if max <= 0 then return end
-    local most = table.filter(alive, function(p) return p:getMark(gained) == max end)
-    local least = table.filter(alive, function(p) return p:getMark(gained) == min end)
-    if #most == 1 then
-      -- 最多者唯一：其依次对所有获得牌最少的其他角色各造成 1 点伤害。
-      local source = most[1]
-      for _, p in ipairs(least) do
-        if p ~= source and source:isAlive() and p:isAlive() then
-          room:damage { from = source, to = p, damage = 1, skillName = aobi.name }
-        end
-      end
-    else
-      -- 最多者不唯一：获得牌最少的角色依次对所有获得牌最多的其他角色各造成 1 点伤害。
-      for _, p in ipairs(least) do
-        for _, source in ipairs(most) do
-          if p ~= source and p:isAlive() and source:isAlive() then
-            room:damage { from = p, to = source, damage = 1, skillName = aobi.name }
-          end
-        end
+    local least = table.filter(withCards, function(p) return p:getMark(gained) == min end)
+    -- 获得牌唯一最少者，对其他获得过牌的角色各造成 1 点伤害；并列最少则不结算。
+    if #least ~= 1 then return end
+    local source = least[1]
+    for _, p in ipairs(withCards) do
+      if p ~= source and source:isAlive() and p:isAlive() then
+        room:damage { from = source, to = p, damage = 1, skillName = aobi.name }
       end
     end
   end,
