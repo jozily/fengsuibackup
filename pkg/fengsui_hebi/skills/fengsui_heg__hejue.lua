@@ -34,6 +34,19 @@ local function companionDraws(players)
   return matched
 end
 
+-- 目标角色主副将是否已构成珠联璧合：已构成则不再对其发动合璧。
+local function hasCompanionPair(target)
+  local gs = actualGenerals(target)
+  for i = 1, #gs do
+    for j = i + 1, #gs do
+      if gs[i]:isCompanionWith(gs[j]) or gs[j]:isCompanionWith(gs[i]) then
+        return true
+      end
+    end
+  end
+  return false
+end
+
 hejue:addEffect(fk.Damaged, {
   anim_type = "support",
   can_trigger = function(self, _, target, player)
@@ -56,15 +69,14 @@ hejue:addEffect(fk.Damaged, {
       end
       return
     end
+    -- 新版：不再二次选择。仅当所选角色中恰好一名与蒯岚同势力，
+    -- 且其主副将尚未构成珠联璧合时，直接令其选择是否合璧。
     local same_kingdom = table.filter(tos, function(p)
       return H.compareKingdomWith(player, p)
     end)
-    if #same_kingdom == 0 then return end
-    local selected = room:askToChoosePlayers(player, {
-      targets = same_kingdom, min_num = 1, max_num = 1,
-      skill_name = self.name, prompt = "#fengsui_heg__hejue-hebi", cancelable = false,
-    })
-    if selected[1] then H.askToHebiOrTransform(room, selected[1], self.name, true) end
+    if #same_kingdom == 1 and not hasCompanionPair(same_kingdom[1]) then
+      H.askToHebiOrTransform(room, same_kingdom[1], self.name, true)
+    end
   end,
 })
 

@@ -906,6 +906,16 @@ Fk:loadTranslationTable {
   ["fengsui_heg__xunyunRemake2"] = "勋殒",
   [":fengsui_heg__xunyunRemake2"] = "<b>锁定技，</b>当你首次进入濒死状态时，你令伤害来源移除副将，然后令一名其他同势力角色<a href='heg__hebi'>合璧</a>。",
 
+  -- 2026-12-02 改版存档
+  ["fengsui_heg__hejueRemake4"] = "合珏",
+  [":fengsui_heg__hejueRemake4"] = "当你受到伤害后，你可以选择至多两名角色，若其中有两张珠联璧合的武将牌，则其对应角色各摸一张牌，否则你令其中一名同势力角色选择是否<a href='heg__hebi'>合璧</a>。",
+  ["fengsui_heg__xunyunRemake3"] = "勋殒",
+  [":fengsui_heg__xunyunRemake3"] = "<b>锁定技，</b>当你首次进入濒死状态时，你令伤害来源移除副将，然后令一名其他同势力角色<a href='heg__hebi'>合璧</a>。",
+  ["fengsui_heg__ranlvRemake2"] = "燃缕",
+  [":fengsui_heg__ranlvRemake2"] = "当有角色受到锦囊牌造成的伤害后，若你的武将牌均明置，你可以暗置此武将牌并横置你与受伤角色，若你已横置，你可以令一名势力与你相同的角色选择是否<a href='heg__hebi'>合璧</a>。",
+  ["fengsui_heg__shenqingRemake4"] = "申情",
+  [":fengsui_heg__shenqingRemake4"] = "当你受到伤害后或出牌阶段开始时，你可以令一名同势力角色摸X+1张牌或选择是否<a href='heg__hebi'>合璧</a>（X为场上珠联璧合标记数）。",
+
   -- 2026-11-14 矜才改版存档：成为目标后令使用者二选一（暗置否则此牌无效 / 令你获得此牌）
   ["fengsui_heg__jincaiRemake3"] = "矜才",
   [":fengsui_heg__jincaiRemake3"] = "每回合限一次，当你成为一张红色基本牌或普通锦囊牌的目标后，你可以令使用者选择一项：1.若其武将牌均明置，其需暗置一张武将牌且本回合无法明置，否则此牌对你无效；2.令你获得此牌。",

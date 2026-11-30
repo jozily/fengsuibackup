@@ -5,20 +5,13 @@ ranlv:addEffect(fk.Damaged, { can_trigger = function(self, _, target, player, da
     on_use = function(self, _, target, player)
       local room = player.room
       local place = Util.getSkillPlace(player, self.name)
-      local wasChained = player.chained
       if place ~= nil then player:hideGeneral(place) end
       player:setChainState(true)
       if target:isAlive() then target:setChainState(true) end
-      if wasChained then
-        local tos = table.filter(room.alive_players, function(p) return H.compareKingdomWith(p, player) end)
-        if #tos > 0 then
-          local selected = room:askToChoosePlayers(player, {
-            targets = tos, min_num = 1, max_num = 1, skill_name = self.name,
-            prompt = "#fengsui_heg__ranlv-change", cancelable = true,
-          })
-          if selected and selected[1] then H.askToHebiOrTransform(room, selected[1], self.name, true) end
-        end
-      else room:setPlayerMark(player, "fengsui_heg__ranlv_used", 1) end
+      -- 新版：不再要求「你已横置」，合璧对象直接锁定为本次受伤角色本人。
+      if target:isAlive() and H.compareKingdomWith(player, target) then
+        H.askToHebiOrTransform(room, target, self.name, true)
+      end
     end })
 
 return ranlv

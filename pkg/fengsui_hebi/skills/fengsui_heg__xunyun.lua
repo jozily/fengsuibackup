@@ -1,6 +1,6 @@
 -- 勋殒（李娴）
 -- 锁定技，当你首次进入濒死状态时，你令伤害来源移除副将，
--- 然后令一名其他同势力角色合璧。
+-- 然后你选择一名同势力角色，其可以合璧（含自己）。
 local H = require "packages.fengsui.hegemony_util"
 
 local xunyun = fk.CreateSkill{
@@ -24,8 +24,9 @@ xunyun:addEffect(fk.EnterDying, {
       end
     end
 
+    -- 新版：候选含自己（新文案「一名同势力角色」不再排除自身）。
     local candidates = table.filter(room.alive_players, function(p)
-      return p ~= player and H.compareKingdomWith(p, player)
+      return H.compareKingdomWith(p, player)
     end)
     if #candidates == 0 then return end
     local chosen = room:askToChoosePlayers(player, {
@@ -43,7 +44,7 @@ xunyun:addEffect(fk.EnterDying, {
 })
 
 Fk:loadTranslationTable{
-  ["#fengsui_heg__xunyun-change"] = "勋殒：令另一名同势力角色合璧",
+  ["#fengsui_heg__xunyun-change"] = "勋殒：选择一名同势力角色合璧",
 }
 
 return xunyun
