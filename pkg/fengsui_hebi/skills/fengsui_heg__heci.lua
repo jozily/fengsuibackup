@@ -22,13 +22,8 @@ local function getCostNum(player)
 end
 
 local function getAvailableNames(player)
-  local used = {}
-  local room = player.room or Fk:currentRoom()
-  if room then
-    for _, p in ipairs(room.players) do
-      table.insertTableIfNeed(used, p:getTableMark(used_names_mark))
-    end
-  end
+  -- 新描述：只排除「你」本轮使用过的牌名，而非全场角色用过的
+  local used = player:getTableMark(used_names_mark)
   local all_names = table.filter(U.getNationalCardNames({"trick"}), function(name)
     return not table.contains(used, name)
   end)

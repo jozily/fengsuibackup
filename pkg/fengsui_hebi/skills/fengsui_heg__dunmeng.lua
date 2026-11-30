@@ -5,7 +5,7 @@ local function replaceReward(player, data)
   local room, killer = player.room, data.killer
   room:setPlayerMark(player, "fengsui_heg__dunmeng_used", 1)
   data.replaced = true
-  killer:drawCards(2 * (room:getBanner("RoundCount") or 1), dunmeng.name)
+  killer:drawCards(2, dunmeng.name)
   if killer:isAlive() and H.hasGeneral(killer, true) then
     H.transformGeneral(room, killer, false, true, 1, dunmeng.name)
   end
@@ -44,7 +44,7 @@ dunmeng:addTest(function()
   local data = {killer = killer, replaced = false}
   replaceReward(owner, data)
   lu.assertTrue(data.replaced)
-  lu.assertEquals(drawn, {8, dunmeng.name})
+  lu.assertEquals(drawn, {2, dunmeng.name})
   lu.assertEquals(used[1], owner)
   lu.assertEquals(used[3], 1)
 end)

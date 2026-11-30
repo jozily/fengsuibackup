@@ -447,6 +447,11 @@ end
 
 Fk:loadTranslationTable {
   ["fengsui_heg__aobiRemake"] = translated_skill_name("fengsui_heg__aobiRemake"),
+  ["fengsui_heg__jiezhiRemake2"] = translated_skill_name("fengsui_heg__jiezhiRemake2"),
+  ["fengsui_heg__qingsongRemake2"] = translated_skill_name("fengsui_heg__qingsongRemake2"),
+  ["fengsui_heg__dunmengRemake"] = translated_skill_name("fengsui_heg__dunmengRemake"),
+  ["fengsui_heg__ruwuRemake"] = translated_skill_name("fengsui_heg__ruwuRemake"),
+  ["fengsui_heg__heciRemake"] = translated_skill_name("fengsui_heg__heciRemake"),
   ["fengsui_heg__bizunRemake"] = translated_skill_name("fengsui_heg__bizunRemake"),
   ["fengsui_heg__chenmengRemake"] = translated_skill_name("fengsui_heg__chenmengRemake"),
   ["fengsui_heg__dishangRemake"] = translated_skill_name("fengsui_heg__dishangRemake"),
@@ -917,6 +922,26 @@ Fk:loadTranslationTable {
   [":fengsui_heg__ranlvRemake2"] = "当有角色受到锦囊牌造成的伤害后，若你的武将牌均明置，你可以暗置此武将牌并横置你与受伤角色，若你已横置，你可以令一名势力与你相同的角色选择是否<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__shenqingRemake4"] = "申情",
   [":fengsui_heg__shenqingRemake4"] = "当你受到伤害后或出牌阶段开始时，你可以令一名同势力角色摸X+1张牌或选择是否<a href='heg__hebi'>合璧</a>（X为场上珠联璧合标记数）。",
+
+  -- 2026-12-02 第二批改版存档（节枝/青松/赏募/敦盟/如晤/赫辞）
+  ["fengsui_heg__jiezhiRemake2"] = "节枝",
+  [":fengsui_heg__jiezhiRemake2"] = "锁定技，其他角色获得你的牌后，你展示之，若弃牌堆有唯一一张与此牌牌名相同的牌，你获得之，然后此回合内你与其无法成为彼此使用牌的目标。",
+  ["fengsui_heg__qingsongRemake2"] = "青松",
+  [":fengsui_heg__qingsongRemake2"] = "当你成为一张基本牌或普通锦囊牌的目标后，你可以将一张类别不同的牌交给其他角色，此回合结束后，你可以视为使用此牌并摸一张牌（无距离限制）。",
+  ["#fengsui_heg__qingsongRemake2-give"] = "青松：选择一张与当前牌类别不同的牌和一名其他角色，将此牌正面朝上交给其",
+  ["fengsui_heg__dunmengRemake"] = "敦盟",
+  [":fengsui_heg__dunmengRemake"] = "限定技，当有角色执行击杀奖惩时，你可以将此次奖惩改为摸2X张牌与暗置变更副将（X为游戏轮数）。",
+  ["#fengsui_heg__dunmengRemake-invoke"] = "敦盟：是否替换此次击杀奖惩？",
+  ["fengsui_heg__ruwuRemake"] = "如晤",
+  [":fengsui_heg__ruwuRemake"] = "当牌堆的牌数量增加或弃牌堆的牌数量减少后，你可以令一名有国战标记的角色摸一张牌（珠联璧合改为两张）。",
+  ["#fengsui_heg__ruwuRemake-target"] = "如晤：选择一名有国战标记的角色摸牌",
+  ["fengsui_heg__heciRemake"] = "赫辞",
+  [":fengsui_heg__heciRemake"] = "每回合限一次，你可以将X张牌当作一张本轮未被使用过的普通锦囊牌使用（X为同势力角色暗置武将牌数）。",
+  ["#fengsui_heg__heciRemake-active"] = "赫辞：请选择 %arg 张牌，并选择要视为使用的普通锦囊牌",
+  ["fengsui_heg__shangmuRemake"] = "赏募",
+  [":fengsui_heg__shangmuRemake"] = "当一名角色即将受到致命伤害时，你可以明置此武将牌并令其为除其之外的所有角色选择一个军令，然后你可将此次伤害来源改为其中一位执行此军令的角色（你执行的方向改为此次伤害来源）。若为你且你的武将牌均明置，你暗置此武将牌。",
+  ["#fengsui_heg__shangmuRemake-invoke"] = "赏募：是否明置此武将牌并发起军令？",
+  ["#fengsui_heg__shangmuRemake-source"] = "赏募：选择此次伤害来源",
 
   -- 2026-11-14 矜才改版存档：成为目标后令使用者二选一（暗置否则此牌无效 / 令你获得此牌）
   ["fengsui_heg__jincaiRemake3"] = "矜才",

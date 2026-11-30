@@ -36,14 +36,16 @@ shangmu:addEffect(fk.DamageInflicted, {
     local selected = table.filter(commandData and commandData.succeed_list or {}, function(p)
       return p and p:isAlive()
     end)
+    local chosen
     if #selected > 0 then
-      local chosen = #selected == 1 and selected[1] or room:askToChoosePlayers(player, {
+      chosen = #selected == 1 and selected[1] or room:askToChoosePlayers(player, {
         targets = selected, min_num = 1, max_num = 1, skill_name = shangmu.name,
         prompt = "#fengsui_heg__shangmu-source", cancelable = false,
       })[1]
       if chosen then data.from = chosen end
     end
-    if target == player and H.allGeneralsRevealed(player) then
+    -- 新描述：仅当伤害来源改为温峤本人（而非受伤者是你）时才暗置此武将牌
+    if chosen and chosen == player and H.allGeneralsRevealed(player) then
       local skillPlace = U.getSkillPlace(player, shangmu.name)
       if skillPlace ~= nil then player:hideGeneral(skillPlace) end
     end

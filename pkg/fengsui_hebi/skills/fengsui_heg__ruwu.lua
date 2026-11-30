@@ -32,6 +32,7 @@ ruwu:addEffect(fk.AfterCardsMove, {
     if not (player:isAlive() and player:hasSkill(self.name) and hasPileChange(data)) then
       return false
     end
+    if player:usedSkillTimes(self.name, Player.HistoryTurn) >= 2 then return false end
     return table.find(player.room.alive_players, hasHegMark) ~= nil
   end,
   on_use = function(self, _, _, player)

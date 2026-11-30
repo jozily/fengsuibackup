@@ -41,7 +41,7 @@ local function matchingDiscard(room, card_id)
   return #same_name == 1 and same_name[1] or nil
 end
 
--- 其他角色获得节枝持有者的牌后，先展示这些牌，再检查后半段效果。
+-- 其他角色获得节枝持有者的牌后，由获得者展示这些牌，再检查后半段效果。
 jiezhi:addEffect(fk.AfterCardsMove, {
   can_trigger = function(self, _, _, player, data)
     if not player:hasSkill(self.name, true) then return false end
@@ -50,7 +50,9 @@ jiezhi:addEffect(fk.AfterCardsMove, {
   on_use = function(self, _, _, player, data)
     local room = player.room
     local gains = gainedCards(player, data)
-    room:showCards(table.map(gains, function(gained) return gained.id end), player)
+    for _, gained in ipairs(gains) do
+      room:showCards({ gained.id }, gained.to)
+    end
     for _, gained in ipairs(gains) do
       local discard_id = matchingDiscard(room, gained.id)
       if discard_id and room:getCardArea(discard_id) == Card.DiscardPile then
