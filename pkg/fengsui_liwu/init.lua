@@ -253,8 +253,7 @@ yangjun:addSkills { "fengsui_heg__guishang", "fengsui_heg__aobi" }
 -- Remake 备份也会作为技能骨架加载；校验官方骨架至少完整即可。
 
 -- moved Hebi generals retain their cross-package relations here.
-zhugelian.subkingdom = "wu"
-xunguan.subkingdom = "qun"
+-- 诸葛涟、荀灌改为纯晋势力：移除原有的吴、群副势力。
 liufuren:addCompanions("hs__yuanshao")
 wangqian:addCompanions("fengsui_heg__weijie")
 weijie:addCompanions("fengsui_heg__wangqian")

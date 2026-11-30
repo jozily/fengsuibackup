@@ -1,11 +1,11 @@
 local juben = fk.CreateSkill { name = "fengsui_toaru__heg__juben" }
 
 local used_mark = "fengsui_toaru__heg__juben-round"
-local max_use_per_round = 2
+local max_use_per_round = 1
 
 Fk:loadTranslationTable{
   ["fengsui_toaru__heg__juben"] = "剧本",
-  [":fengsui_toaru__heg__juben"] = "每轮限两次，当一名角色使用基本牌或普通锦囊牌指定目标后，若此牌的目标数为1，你可以展示牌堆顶的一张牌，"..
+  [":fengsui_toaru__heg__juben"] = "每轮限一次，当一名角色使用基本牌或普通锦囊牌指定目标后，若此牌的目标数为1，你可以展示牌堆顶的一张牌，"..
     "然后选择将此牌的目标改为或增加一名合法目标（按展示牌的点数向前或向后递推座次），最后你获得展示牌。",
   ["#fengsui_toaru__heg__juben-invoke"] = "剧本：是否展示牌堆顶一张牌，改动 %dest 使用的牌的目标？",
   ["#fengsui_toaru__heg__juben-choose"] = "剧本：牌堆顶为 %arg 点，选择如何改动目标",
