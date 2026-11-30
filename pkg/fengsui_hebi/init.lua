@@ -52,9 +52,13 @@ hanshou:addSkills { "fengsui_heg__yuyuan", "fengsui_heg__ruxiang" }
 local panan = General:new(extension, "fengsui_heg__panan", "jin", 3)
 panan:addSkills { "fengsui_heg__daoli", "fengsui_heg__beiqiu" }
 
-local kuaishi = General:new(extension, "fengsui_heg__kuaishi", "jin", 3, 3, General.Female)
-kuaishi:addCompanions("heg__sunxiuj")
+-- 蒯岚原代码与资源全部保留，仅取消注册（2026-12-03 重做为裴迢）：
+-- local kuaishi = General:new(extension, "fengsui_heg__kuaishi", "jin", 3, 3, General.Female)
+-- kuaishi:addCompanions("heg__sunxiuj")
 -- 王元姬不再与蒯岚构成珠联璧合（2026-11-13 移除）。
+
+local peitiao = General:new(extension, "fengsui_heg__peitiao", "jin", 3, 3, General.Female)
+peitiao:addCompanions("heg__simayue")
 
 liuchen:addCompanions("fengsui_heg__cuizhi")
 cuizhi:addCompanions("fengsui_heg__liuchen")
@@ -1237,7 +1241,8 @@ Fk:loadTranslationTable{
 }
 
 
-kuaishi:addSkills { "fengsui_heg__hejue", "fengsui_heg__hexi" }
+-- kuaishi:addSkills { "fengsui_heg__hejue", "fengsui_heg__hexi" }
+peitiao:addSkills { "fengsui_heg__lunli", "fengsui_heg__dugui" }
 
 Fk:loadTranslationTable{
   ["fengsui_heg__kuaishi"] = "蒯岚",
@@ -1263,6 +1268,32 @@ Fk:loadTranslationTable{
   ["$fengsui_heg__hejue2"] = "夫君，昔日之言，休要再提。",
   ["$fengsui_heg__hejue3"] = "破镜重圆，完璧合一。",
   ["~fengsui_heg__kuaishi"] = "玉已碎，人已亡……勿复相思……",
+}
+
+Fk:loadTranslationTable{
+  ["fengsui_heg__peitiao"] = "裴迢",
+  ["#fengsui_heg__peitiao"] = "沦波渡客",
+  ["designer:fengsui_heg__peitiao"] = "公冶长风",
+  ["illustrator:fengsui_heg__peitiao"] = "用户供图",
+  ["cv:fengsui_heg__peitiao"] = "暂无",
+  ["fengsui_heg__lunli"] = "沦离",
+  [":fengsui_heg__lunli"] = "每回合限一次，当你于摸牌阶段外获得牌后，你可以移动你与一名其他角色同一区域内的一张牌，然后获得牌的角色令当前回合角色对其造成1点伤害，或暗置一张武将牌且本回合无法明置（须均明置）。",
+  ["#fengsui_heg__lunli-choose"] = "沦离：选择一名其他角色",
+  ["#fengsui_heg__lunli-move"] = "沦离：移动你与其区域内的一张牌",
+  ["#fengsui_heg__lunli-choice"] = "沦离：由获得移动牌的角色选择一项",
+  ["#fengsui_heg__lunli-place"] = "沦离：选择暗置的武将牌",
+  ["$fengsui_heg__lunli1"] = "一纸沦波，旧事成灰。",
+  ["$fengsui_heg__lunli2"] = "此身如寄，何惧浮沉。",
+  ["$fengsui_heg__lunli3"] = "渡口无人，唯有风来。",
+  ["fengsui_heg__dugui"] = "渡归",
+  [":fengsui_heg__dugui"] = "当你受到伤害后，你可以选择至多两名角色，若其中有构成珠联璧合的两张武将牌，则对应的角色分别摸一张牌；否则其中唯一的同势力角色可以<a href='heg__hebi'>合璧</a>。",
+  ["#fengsui_heg__dugui-invoke"] = "渡归：是否发动？",
+  ["#fengsui_heg__dugui-choose"] = "渡归：选择至多两名角色",
+  ["#fengsui_heg__dugui-hebi"] = "渡归：选择一名角色，令其选择是否合璧",
+  ["$fengsui_heg__dugui1"] = "同舟者，皆可有归处。",
+  ["$fengsui_heg__dugui2"] = "合璧之契，非止于形。",
+  ["$fengsui_heg__dugui3"] = "山河虽远，终会相逢。",
+  ["~fengsui_heg__peitiao"] = "此身既渡，不必归矣……",
 }
 
 
