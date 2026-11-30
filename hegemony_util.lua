@@ -242,6 +242,11 @@ function compat.transformGeneral(room, player, isMain, isHidden, num, skillName)
   local original = isMain and player.general or player.deputyGeneral
   data.origName = original
   if not original then return false end
+  -- 单亮副将（主将暗置、副将明置）时，角色势力正由此副将决定。此类角色
+  -- 变更副将若走「野心家任意势力」随机，会凭空改变势力，故在明置可能暗置的
+  -- 原副将之前先记录该状态，供下方候选池判定走正常同势力流程。
+  local singleRevealedDeputy = not isMain and player.general == "anjiang" and
+    player.deputyGeneral ~= "anjiang"
   if original == "anjiang" then
     player:revealGeneral(not isMain, true)
     original = isMain and player.general or player.deputyGeneral
@@ -255,7 +260,9 @@ function compat.transformGeneral(room, player, isMain, isHidden, num, skillName)
   -- 规则「野心家副将」：野心家变更副将时，从将池中随机抽取一张任意势力
   -- 的武将直接变更，不受自身势力限制，也不看 num（本包所有换副将本来就是
   -- 随机给一张）。不改 __heg_kingdom 等标记，否则会污染胜负结算与奖惩。
-  local wildDeputy = not isMain and compat.isWildPlayer(player)
+  -- 例外：只亮副将且势力由此副将决定的角色，变更副将走正常同势力流程，
+  -- 否则会凭空改变其势力归属。
+  local wildDeputy = not isMain and compat.isWildPlayer(player) and not singleRevealedDeputy
   local generals
   if wildDeputy then
     -- 先把全部合法候选抽出，再真随机取一张；未被选中的必须完整归还

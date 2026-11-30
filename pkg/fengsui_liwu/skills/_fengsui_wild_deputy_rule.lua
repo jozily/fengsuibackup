@@ -37,7 +37,7 @@ wildDeputyRule:addEffect(H.GeneralTransformed, {
 Fk:loadTranslationTable{
   ["#fengsui_heg__wild_deputy_rule"] = "野心家副将",
   [":#fengsui_heg__wild_deputy_rule"] =
-    "锁定技，野心家变更副将时，随机将副将变更为任意势力的一名武将。",
+    "锁定技，野心家变更副将时，随机将副将变更为任意势力的一名武将；若其只明置副将且势力由此副将决定，则按正常流程变更为同势力武将。",
   ["#fengsui_wild_deputy_rule"] = "%from 为野心家，随机变更副将（任意势力）",
 }
 
