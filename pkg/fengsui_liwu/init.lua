@@ -2,57 +2,13 @@ local extension = Package:new("fengsui_liwu")
 extension.extensionName = "fengsui"
 extension.game_modes_whitelist = { "new_heg_mode", "fengsui_heg__mode" }
 
-extension:loadSkillSkelsByPath("./packages/fengsui/pkg/fengsui_liwu/skills")
-
 -- 当前子包武将注册顺序
-local renwan = General:new(extension, "fengsui_heg__renwan", "wei", 3, 3, General.Female)
-renwan:addSkills { "fengsui_heg__lixi", "fengsui_heg__juansui" }
-
-local yanrou = General:new(extension, "fengsui_heg__yanrou", "wei", 4)
-yanrou:addCompanions("hs__caocao")
-yanrou:addSkills { "fengsui_heg__choutao", "fengsui_heg__yongfan" }
-
 local sunsuo = General:new(extension, "fengsui_heg__sunsuo", "wei", 3, 3, General.Female)
 sunsuo:addSkills { "fengsui_heg__fenshuang", "fengsui_heg__yingmian" }
 
 local liuxun = General:new(extension, "fengsui_heg__liuxun", "wei", 3,3, General.Female)
 liuxun:addSkill("fengsui_heg__neixi")
 liuxun:addSkill("fengsui_heg__wuli")
-
-local guozhao = General:new(extension, "fengsui_heg__guozhao", "wei", 3, 3, General.Female)
-guozhao:addCompanions("hs__caopi")
--- 尊位的「使用」与「打出/响应」已合并为单个 viewas 一体按钮，
--- 不再挂载 fengsui_heg__zunwei_vs（响应时会出现两个「尊位」按钮）。
-guozhao:addSkills { "fengsui_heg__zunwei", "fengsui_heg__jiaoyu" }
-
-local fengsui_heg__zhongyu = General:new(extension, "fengsui_heg__zhongyu", "wei", 3)
-fengsui_heg__zhongyu:addSkills { "fengsui_heg__tijian", "fengsui_heg__huanghan" }
-
-local xuelingyun = General:new(extension, "fengsui_heg__xuelingyun", "wei", 3, 3, General.Female)
-xuelingyun:addSkills { "fengsui_heg__siqi", "fengsui_heg__qiaozhi" }
-
-local mamiao = General:new(extension, "fengsui_heg__mamiao", "shu", 4)
-mamiao:addCompanions("fengsui_heg__lixian")
-mamiao:addSkill("fengsui_heg__zhangguan")
-
-local zhugezhan = General:new(extension, "fengsui_heg__zhugezhan", "shu", 4)
-zhugezhan.mainMaxHpAdjustedValue = -1
-zhugezhan:addCompanions("hs__zhugeliang")
-zhugezhan:addSkills { "fengsui_heg__dishang", "fengsui_heg__fuyin" }
-
-local lixian = General:new(extension, "fengsui_heg__lixian", "shu", 3, 3, General.Female)
-lixian:addCompanions("fengsui_heg__mamiao")
-lixian:addSkills { "fengsui_heg__xunyun", "fengsui_heg__zhengchi" }
-
-local fengsui_heg__xujing = General:new(extension, "fengsui_heg__xujing", "shu", 3)
-fengsui_heg__xujing:addCompanions("ld__fazheng")
-fengsui_heg__xujing:addSkill("fengsui_heg__yuanyi")
-fengsui_heg__xujing:addSkill("fengsui_heg__caixia")
-
-local fengsui_heg__limi = General:new(extension, "fengsui_heg__limi", "shu", 3)
-fengsui_heg__limi:addCompanions("fengsui_heg__qiaozhou")  -- 取消李密与陈寿的珠联璧合，仅保留与谯周
-fengsui_heg__limi:addSkill("fengsui_heg__ciying")
-fengsui_heg__limi:addSkill("fengsui_heg__chendu")
 
 local zhangyu = General:new(extension, "fengsui_heg__zhangyu", "shu", 3)
 zhangyu:addSkills { "fengsui_heg__yuzhao", "fengsui_heg__gumeng" }
@@ -62,53 +18,13 @@ wuxian:addCompanions("hs__liubei")
 wuxian:addCompanions("ol_heg__wuyi")
 wuxian:addSkills { "fengsui_heg__guixiang", "fengsui_heg__fumian" }
 
-local xushi = General:new(extension, "fengsui_heg__xushi", "wu", 3, 3, General.Female)
-xushi:addSkill("fengsui_heg__fuzhu")
-xushi:addSkill("fengsui_heg__chenmeng")
-
-local heqi = General:new(extension, "fengsui_heg__heqi", "wu", 4)
-heqi.deputyMaxHpAdjustedValue = -1
-heqi:addSkills { "fengsui_heg__junwei", "fengsui_heg__chenji", "fengsui_heg__zhouwang" }
-
 local fengsui_heg__heji = General:new(extension, "fengsui_heg__heji", "wu", 3, 3, General.Female)
 -- 孙鸢不再与何姬构成珠联璧合（2026-11-13 移除）。
 fengsui_heg__heji:addSkills { "fengsui_heg__guru", "fengsui_heg__weihou" }
 
-local zhanghuai = General:new(extension, "fengsui_heg__zhanghuai", "wu", 3)
-zhanghuai.gender = General.Female
-zhanghuai:addCompanions("ld__lukang")
-zhanghuai:addSkills { "fengsui_heg__laoyan", "fengsui_heg__jueyan" }
-
--- 吴国武将之后
-local xielingyu = General:new(extension, "fengsui_heg__xielingyu", "wu", 3, 3, General.Female)
-xielingyu:addSkills { "fengsui_heg__xinyou", "fengsui_heg__yuandi" }
-
-local zhupeilan = General:new(extension, "fengsui_heg__zhupeilan", "wu", 3, 3, General.Female)
-zhupeilan:addSkills { "fengsui_heg__tiaomu", "fengsui_heg__kuili" }
-
 local lutan = General:new(extension, "fengsui_heg__lutan", "wu", 3, 3, General.Female)
 lutan:addCompanions("ld__lukang")
 lutan:addSkills { "fengsui_heg__anliu", "fengsui_heg__kuanqu" }
-
-local gongsunxiu = General:new(extension, "fengsui_heg__gongsunxiu", "qun", 4)
-gongsunxiu:addCompanions("ld__gongsunyuan")
--- 蹑江暂不挂载：gongsunxiu:addSkills { "fengsui_heg__kuizhen", "fengsui_heg__niejiang" }
-gongsunxiu:addSkills { "fengsui_heg__kuizhen" }
-
-local yuantan = General:new(extension, "fengsui_heg__yuantan", "qun", 4)
-yuantan:addCompanions("hs__yuanshao")
-yuantan:addSkills { "fengsui_heg__qiaosi", "fengsui_heg__baizu" }
-
-local fengsui_heg__fuhuanghou = General:new(extension, "fengsui_heg__fuhuanghou", "qun", 3)
-fengsui_heg__fuhuanghou.gender = General.Female
-fengsui_heg__fuhuanghou:addSkill("fengsui_heg__qujian")
-fengsui_heg__fuhuanghou:addSkill("fengsui_heg__weiluan")
-
-local tianchou = General:new(extension, "fengsui_heg__tianchou", "qun", 4)
-tianchou:addSkills { "fengsui_heg__shoujie" }
-
-local liufuren = General:new(extension, "fengsui_heg__liufuren", "qun", 3, 3, General.Female)
-liufuren:addSkills { "fengsui_heg__dulu", "fengsui_heg__shigong" }
 
 local douwu = General:new(extension, "fengsui_heg__douwudoumiao", "qun", 4, 4, General.Bigender)
 douwu:addSkills { "fengsui_heg__bahuan", "fengsui_heg__youhuan" }
@@ -116,154 +32,13 @@ douwu:addSkills { "fengsui_heg__bahuan", "fengsui_heg__youhuan" }
 local zhanghuan = General:new(extension, "fengsui_heg__zhanghuan", "qun", 4)
 zhanghuan:addSkills { "fengsui_heg__yiju", "fengsui_heg__shuguo" }
 
-local hulie = General:new(extension, "fengsui_heg__hulie", "jin", 4)
-hulie:addSkills { "fengsui_heg__kunshi", "fengsui_heg__fudao" }
-
-local zuti = General:new(extension, "fengsui_heg__zuti", "jin", 4)
-zuti:addSkills { "fengsui_heg__kangying", "fengsui_heg__jietu" }
-
-local fengsui_heg__wangrong = General:new(extension, "fengsui_heg__wangrong", "jin", 3)
-fengsui_heg__wangrong:addCompanions("fengsui_heg__shantao")
-fengsui_heg__wangrong:addCompanions("fengsui_heg__hejiao")
-fengsui_heg__wangrong:addSkill("fengsui_heg__fumiao")
-fengsui_heg__wangrong:addSkill("fengsui_heg__ruwu")
-
-local fengsui_heg__xiejiu = General:new(extension, "fengsui_heg__xiejiu", "jin", 3)
-fengsui_heg__xiejiu.gender = General.Female
-fengsui_heg__xiejiu:addSkill("fengsui_heg__yuchen")
-fengsui_heg__xiejiu:addSkill("fengsui_heg__guitu")
-
 local jiabao = General:new(extension, "fengsui_heg__jiabao", "jin", 3, 3, General.Female)
 jiabao:addSkills { "fengsui_heg__gaofan", "fengsui_heg__yuyun" }
-
-local wangqian = General:new(extension, "fengsui_heg__wangqian", "jin", 3, 3, General.Female)
-wangqian:addSkills { "fengsui_heg__yaxi", "fengsui_heg__xiarong" }
 
 local weijie = General:new(extension, "fengsui_heg__weijie", "jin", 3)
 weijie:addSkills { "fengsui_heg__shenyu", "fengsui_heg__siji" }
 
-local lemin = General:new(extension, "fengsui_heg__lemin", "jin", 3, 3, General.Female)
-lemin:addSkills { "fengsui_heg__juanyi", "fengsui_heg__lishi" }
-
-local shanxia = General:new(extension, "fengsui_heg__shanxia", "jin", 4)
-shanxia:addSkills { "fengsui_heg__kuohu", "fengsui_heg__qiongbu" }
-
-local songyi = General:new(extension, "fengsui_heg__songyi", "jin", 3)
-songyi:addSkills { "fengsui_heg__qinghuang", "fengsui_heg__pinliu" }
-
-local jin_yueguang = General:new(extension, "fengsui_heg__jinsister", "jin", 3, 3, General.Female)
-jin_yueguang:addSkills { "fengsui_heg__jiaosu", "fengsui_heg__yaoming", "fengsui_heg__chuguang" }
-
-local biyu = General:new(extension, "fengsui_heg__biyu", "jin", 4, 4, General.Female)
-biyu:addSkills { "fengsui_heg__qusheng", "fengsui_heg__jinshi" }
-
-local xixuan = General:new(extension, "fengsui_heg__xixuan", "jin", 3, 3, General.Female)
-xixuan:addSkills { "fengsui_heg__nizi", "fengsui_heg__buge" }
-
-local wangxizhi = General:new(extension, "fengsui_heg__wangxizhi", "jin", 4)
-wangxizhi:addSkills { "fengsui_heg__fuyang", "fengsui_heg__zhuiji", "fengsui_heg__tishi" }
-
-local wenqiao = General:new(extension, "fengsui_heg__wenqiao", "jin", 4)
-wenqiao:addSkills { "fengsui_heg__shangmu", "fengsui_heg__dunmeng" }
-
-local hejiao = General:new(extension, "fengsui_heg__hejiao", "jin", 3)
-hejiao:addSkills { "fengsui_heg__jiezhi", "fengsui_heg__qingsong" }
-
-local yangyan = General:new(extension, "fengsui_heg__yangyan", "jin", 3, 3, General.Female)
-yangyan:addCompanions("fengsui_heg__yangzhi")
-yangyan:addSkills { "fengsui_heg__xuanbei", "fengsui_heg__jiyuan" }
-
-local yangzhi = General:new(extension, "fengsui_heg__yangzhi", "jin", 3, 3, General.Female)
-yangzhi:addCompanions("fengsui_heg__yangyan")
-yangzhi:addCompanions("fengsui_heg__yangjun")
-yangzhi:addCompanions("heg__yangjun")
-yangzhi:addSkills { "fengsui_heg__yisang", "fengsui_heg__jiubo" }
-
-local xuwen = General:new(extension, "fengsui_heg__xuwen", "jin", 3, 3, General.Female)
-xuwen:addCompanions("heg__wangjun")
-xuwen:addSkills { "fengsui_heg__fuhui", "fengsui_heg__mohua" }
-
-local simayou = General:new(extension, "fengsui_heg__simayou", "jin", 3)
-simayou:addSkills { "fengsui_heg__zhenchao", "fengsui_heg__jude" }
-simayou:addCompanions("fengsui_heg__jiabao")
-
-local hanmi = General:new(extension, "fengsui_heg__hanmi", "jin", 4)
-hanmi.mainMaxHpAdjustedValue = -1
-hanmi:addCompanions("fengsui_heg__jiawu")
-hanmi:addCompanions("fengsui_heg__hanshou")
-hanmi:addSkills { "fengsui_heg__chengtiao", "fengsui_heg__juesi", "fengsui_heg__menyin" }
-
-local jiami = General:new(extension, "fengsui_heg__jiami", "jin", 3)
--- 贾谧是韩谧的变更武将，必须能被 changeHero 正常加载；不作为隐藏武将注册。
-jiami.hidden = true
-jiami:addCompanions("fengsui_heg__panan")
-jiami:addCompanions("fengsui_heg__lujii")
-jiami:addSkills { "fengsui_heg__yanyu", "fengsui_heg__duanyuan" }
-
-local zuosi = General:new(extension, "fengsui_heg__zuosizuofen", "jin", 3, 3, General.Bigender)
-zuosi:addSkills { "fengsui_heg__yandu", "fengsui_heg__chongjing", "fengsui_heg__aishan" }
-
-local zhanghua = General:new(extension, "fengsui_heg__zhanghua", "jin", 4)
-zhanghua.mainMaxHpAdjustedValue = -1
-zhanghua.subkingdom = "wei"
-zhanghua:addCompanions("heg__yanghu")
-zhanghua:addCompanions("ty_heg__yanghu")
-zhanghua:addSkills { "fengsui_heg__cangjuan", "fengsui_heg__jianhe", "fengsui_heg__yinbing" }
-
-local shantao = General:new(extension, "fengsui_heg__shantao", "jin", 3)
-shantao.subkingdom = "wei"
-shantao:addSkills { "fengsui_heg__linzhe", "fengsui_heg__yamai" }
-
-local qiaozhou = General:new(extension, "fengsui_heg__qiaozhou", "jin", 3)
-qiaozhou.subkingdom = "shu"
-qiaozhou:addCompanions("fengsui_heg__limi")  -- 取消谯周与陈寿的珠联璧合，仅保留与李密
-qiaozhou:addSkills { "fengsui_heg__baoguo", "fengsui_heg__yuandao", "fengsui_heg__yunxing" }
-
-local huoyi = General:new(extension, "fengsui_heg__huoyi", "jin", 4)
-huoyi.subkingdom = "shu"
-huoyi:addSkills { "fengsui_heg__liefa" }
-
-local lujii = General:new(extension, "fengsui_heg__lujii", "jin", 3)
-lujii.subkingdom = "wu"
-lujii:addCompanions("ld__lukang")
-lujii:addSkills { "fengsui_heg__lingzhi", "fengsui_heg__ruluo" }
-
-local zhouchu = General:new(extension, "fengsui_heg__zhouchu", "jin", 4)
-zhouchu.subkingdom = "wu"
-zhouchu:addSkills { "fengsui_heg__tuanfeng", "fengsui_heg__xuanhe" }
-
-local zhugelian = General:new(extension, "fengsui_heg__zhugelian", "jin", 3, 3, General.Female)
-zhugelian:addSkills { "fengsui_heg__chaohua", "fengsui_heg__qiju" }
-
-local peixiu = General:new(extension, "fengsui_heg__peixiu", "jin", 3)
-peixiu.subkingdom = "qun"
-peixiu:addSkills { "fengsui_heg__juezhi", "fengsui_heg__yunie" }
-
-local zhugejing = General:new(extension, "fengsui_heg__zhugejing", "jin", 4)
-zhugejing.subkingdom = "qun"
-zhugejing:addSkills { "fengsui_heg__heyi", "fengsui_heg__pijian", "fengsui_heg__zeyu" }
-
-local xunguan = General:new(extension, "fengsui_heg__xunguan", "jin", 4, 4, General.Female)
-xunguan:addSkills { "fengsui_heg__cimang", "fengsui_heg__quchi" }
-
-local yangjun = General:new(extension, "fengsui_heg__yangjun", "wild", 4)
-yangjun:addCompanions("fengsui_heg__yangzhi", "fengsui_heg__yangyan")
-yangjun:addSkills { "fengsui_heg__guishang", "fengsui_heg__aobi" }
-
--- Remake 备份也会作为技能骨架加载；校验官方骨架至少完整即可。
-
--- moved Hebi generals retain their cross-package relations here.
--- 诸葛涟、荀灌改为纯晋势力：移除原有的吴、群副势力。
-liufuren:addCompanions("hs__yuanshao")
-wangqian:addCompanions("fengsui_heg__weijie")
 weijie:addCompanions("fengsui_heg__wangqian")
-xixuan:addCompanions("fengsui_heg__wangxizhi")
-zhugelian:addCompanions("heg__simazhou")
-wangxizhi:addCompanions("fengsui_heg__xixuan")
-lemin:addCompanions("heg__simaying")
-biyu:addCompanions("heg__simaliang")
-
-assert(#extension.skill_skels >= 24, "fengsui_liwu must load the official skill skeletons")
 
 
 Fk:loadTranslationTable{
@@ -438,16 +213,7 @@ Fk:appendKingdomMap("fengsui_neutral_old", { "wei", "shu", "wu", "qun", "jin" })
 Fk:appendKingdomMap("fengsui_neutral", { "wei", "shu", "wu", "qun", "jin" })
 require("packages.fengsui.pkg.fengsui_liwu.liwu_neutral_compat").install()
 
-
-
-
-
-
-
-
-
-
-assert(#extension.generals == 62, "fengsui_liwu must register exactly 62 generals")
+assert(#extension.generals == 10, "fengsui_liwu must register exactly 10 generals")
 require "packages.fengsui.pkg.fengsui_liwu.option_translations"
 
 return extension

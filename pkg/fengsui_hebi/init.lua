@@ -59,7 +59,7 @@ kuaishi:addCompanions("heg__sunxiuj")
 liuchen:addCompanions("fengsui_heg__cuizhi")
 cuizhi:addCompanions("fengsui_heg__liuchen")
 
-assert(#extension.skill_skels >= 151, "fengsui_hebi must load the official skill skeletons")
+assert(#extension.skill_skels >= 300, "fengsui_hebi must load the official skill skeletons")
 
 
 
@@ -1467,7 +1467,7 @@ Fk:loadTranslationTable{
     [":fengsui_heg__yaxi"]="每轮限一次，当一名角色发动其武将牌上的技能后，若其本轮已发动过此技能且其武将牌均明置，你可以令其摸一张牌，然后暗置其拥有此技能的武将牌（本回合内不能明置）。",
     [":fengsui_heg__xiarong"]="当一名其他角色受到伤害后，若你与其武将牌均明置，你可以暗置此武将牌与其一张武将牌，若如此做，其恢复一点体力值。",
     [":fengsui_heg__shenyu"]='每回合结束后，若本回合角色于其回合内弃置过牌且数量不小于体力值，你可以令其将手牌数调整至体力值。',
-    [":fengsui_heg__siji"]='当你受到或造成伤害后，你可以弃置一张牌令当前回合角色本回合手牌上限+1，或若当前回合角色手牌上限不为0，你可以摸一张牌令其本回合手牌上限-1。',
+    [":fengsui_heg__siji"]='当你受到或造成伤害后，你可以弃置一张牌令当前回合角色本回合手牌上限+1，或若其手牌上限不为0，你可以摸一张牌令其本回合手牌上限-1。',
     [":fengsui_heg__daoli"]="限定技，当其他同势力角色死亡时，你可以获得其所有牌和国战标记，并于此回合结束后执行一个仅拥有其武将牌上技能的额外出牌阶段。此阶段结束后你弃置因此法获得的牌。",
     [":fengsui_heg__beiqiu"]="锁定技，当一名与你势力相同/不同的角色明置或变更武将牌后，你与其各摸/弃置一张牌，首位因此摸弃牌的其他角色死亡后，你弃置所有牌。当你死亡时，你令一名其他同势力角色对你发动“悼离”。",
     [":fengsui_heg__kuohu"]="出牌阶段开始时，你可以视为对一名已明置武将牌数不大于你的角色使用一张无未确定势力限制的<a href=':imperial_order'>【敕令】</a>，若其未以此法明置武将牌，其需暗置一张武将牌。",

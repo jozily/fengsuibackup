@@ -428,7 +428,7 @@ function Compat.install()
     mode._fengsuiDuoshouWrapped = true
   end
   table.insertTableIfNeed(mode.whitelist, {
-    "fengsui_hebi", "fengsui_liwu", "fengsui_shiyi", "fengsui_cards", "fengsui_effect",
+    "fengsui_hebi", "fengsui_liwu", "fengsui_qingluan", "fengsui_guci", "fengsui_shiyi", "fengsui_cards", "fengsui_effect",
   })
   installChooseRule()
   local originalLogic = mode.logic

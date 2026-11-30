@@ -499,6 +499,8 @@ heg = fk.CreateGameMode{
     "fengsui_hebi",
     "fengsui_cards",
     "fengsui_liwu",
+    "fengsui_qingluan",
+    "fengsui_guci",
     "fengsui_shiyi",
   },
   winner_getter = function(self, victim)

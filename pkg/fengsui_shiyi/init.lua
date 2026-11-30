@@ -2,8 +2,6 @@ local extension = Package:new("fengsui_shiyi")
 extension.extensionName = "fengsui"
 extension.game_modes_whitelist = { "new_heg_mode", "fengsui_heg__mode" }
 
-extension:loadSkillSkelsByPath("./packages/fengsui/pkg/fengsui_shiyi/skills")
-
 -- 当前子包武将注册顺序
 local zhouxuan = General:new(extension, "fengsui_heg__zhouxuan", "wei", 3)
 zhouxuan:addSkills { "fengsui_heg__wumei", "fengsui_heg__jiemeng" }
@@ -92,7 +90,6 @@ local uiharukazari = General:new(extension, "fengsui_toaru__heg__uiharukazari", 
 uiharukazari:addSkills { "fengsui_toaru__heg__hengwen", "fengsui_toaru__heg__zonghuan" }
 
 -- Remake 备份也会作为技能骨架加载；校验官方骨架至少完整即可。
-assert(#extension.skill_skels >= 18, "fengsui_shiyi must load the official skill skeletons")
 
 Fk:loadTranslationTable{
   ["fengsui_shiyi"] = "烽燧燎原-拾遗",

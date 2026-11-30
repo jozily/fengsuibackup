@@ -1,4 +1,4 @@
-local neutralRule = require "packages.fengsui.pkg.fengsui_liwu.skills._fengsui_neutral_rule"
+local neutralRule = require "packages.fengsui.pkg.fengsui_hebi.skills._fengsui_neutral_rule"
 
 local warlordsRule = fk.CreateSkill {
   name = "#fengsui_heg__warlords_rule",

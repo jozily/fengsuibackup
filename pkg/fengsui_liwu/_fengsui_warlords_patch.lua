@@ -17,7 +17,7 @@ if ServerPlayer.__fengsui_warlords_patched then
 end
 
 local ok, neutralRule = pcall(require,
-  "packages.fengsui.pkg.fengsui_liwu.skills._fengsui_neutral_rule")
+  "packages.fengsui.pkg.fengsui_hebi.skills._fengsui_neutral_rule")
 if not ok or type(neutralRule) ~= "table" or not neutralRule.warlordsJudge then
   dbgLog("require neutral_rule failed:", tostring(ok), type(neutralRule))
   return

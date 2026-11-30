@@ -7,6 +7,8 @@ Fk:loadTranslationTable{
   ["fengsui"] = "烽燧燎原",
   ["fengsui_hebi"] = "烽燧燎原-合璧",
   ["fengsui_liwu"] = "烽燧燎原-离骛",
+  ["fengsui_qingluan"] = "烽燧燎原-青峦",
+  ["fengsui_guci"] = "烽燧燎原-故辞",
   ["fengsui_shiyi"] = "烽燧燎原-拾遗",
   ["fengsui_cards"] = "<font color='red'>烽燧燎原卡牌</font>",
   ["fengsui_mode"] = "<font color='green'>燎原之战</font>",
@@ -349,6 +351,8 @@ end)()
 
 local fengsui_cards = require "packages/fengsui/pkg/fengsui_cards"
 local fengsui_liwu = require "packages/fengsui/pkg/fengsui_liwu"
+local fengsui_qingluan = require "packages/fengsui/pkg/fengsui_qingluan"
+local fengsui_guci = require "packages/fengsui/pkg/fengsui_guci"
 local fengsui_shiyi = require "packages/fengsui/pkg/fengsui_shiyi"
 local fengsui_effect = require "packages/fengsui/pkg/fengsui_effect"
 local fengsui_mode = require "packages/fengsui/pkg/fengsui_mode"
@@ -2124,6 +2128,8 @@ return {
   fengsui_hebi,
   fengsui_cards,
   fengsui_liwu,
+  fengsui_qingluan,
+  fengsui_guci,
   fengsui_shiyi,
   fengsui_effect,
   fengsui_mode,
