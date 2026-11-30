@@ -895,6 +895,8 @@ Fk:loadTranslationTable {
   [":fengsui_heg__hejueRemake3"] = "当你受到伤害后，你可以选择至多两名角色，若其中有两张珠联璧合的武将牌，则其对应角色各摸一张牌，否则你选择其中一名同势力角色<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__menyinRemake"] = "门荫",
   [":fengsui_heg__menyinRemake"] = "主将技，限定技，此武将牌上阴阳鱼数量-1。出牌阶段开始时，若你所在势力为大势力，你可以令一名武将牌均明置的同势力角色<a href='heg__hebi'>合璧</a>。",
+  ["fengsui_heg__menyinRemake2"] = "门荫",
+  [":fengsui_heg__menyinRemake2"] = "主将技，限定技，此武将牌上阴阳鱼数量-1。出牌阶段开始时，若你所在势力为大势力，你可以选择一名武将牌均明置的同势力角色，其可以<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__ranlvRemake"] = "燃缕",
   [":fengsui_heg__ranlvRemake"] = "当有角色受到锦囊牌造成的伤害后，若你的武将牌均明置，你可以暗置此武将牌并横置你与受伤角色，若你已横置，你可以令一名势力与你相同的角色<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__shenqingRemake3"] = "申情",

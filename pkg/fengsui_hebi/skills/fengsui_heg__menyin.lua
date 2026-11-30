@@ -1,14 +1,14 @@
+-- 2026-12-02：取消限定技（原版存 fengsui_heg__menyinRemake2）。
 local H = require "packages.fengsui.hegemony_util"
 local menyin = fk.CreateSkill {
   name = "fengsui_heg__menyin",
-  tags = { Skill.Limited, Skill.MainPlace },
+  tags = { Skill.MainPlace },
 }
 
 menyin:addEffect(fk.EventPhaseStart, {
   can_trigger = function(self, _, target, player)
     return target == player and player:hasShownSkill(self.name) and
       H.inGeneralSkills(player, self.name) == "m" and player.phase == Player.Play and
-      player:usedSkillTimes(self.name, Player.HistoryGame) == 0 and
       H.isBigKingdomPlayer(player)
   end,
   on_use = function(self, _, _, player)
