@@ -873,8 +873,6 @@ Fk:loadTranslationTable{
   [":fengsui_heg__chenji"] = "主将技，锁定技，同势力角色的阵法技无视其阵法关系。",
   ["fengsui_heg__zhouwang"] = "骤望",
   [":fengsui_heg__zhouwang"] = "副将技，锁定技，此武将牌上单独的阴阳鱼个数-1。当你使用【杀】指定目标后或成为【杀】的目标时，你令使用者展示所有手牌并弃置其中牌名唯一最多的牌。",
-  ["#fengsui_heg__zhouwang-invoke"] = "骤望：是否令 %dest 视为使用【知己知彼】并摸一张牌？",
-  ["#fengsui_heg__zhouwang-use"] = "骤望：请视为使用【知己知彼】",
   ["$fengsui_heg__junwei1"] = "甲胄鲜明，旌旗照日，随我荡平东南！",
   ["$fengsui_heg__junwei2"] = "山越负险，亦难当我严兵整阵！",
   ["$fengsui_heg__chenji1"] = "新都、建安诸叛既平，此功当铭江表。",
