@@ -615,7 +615,7 @@ Fk:loadTranslationTable{
   ["illustrator:fengsui_heg__lixian"] = "官方",
   ["cv:fengsui_heg__lixian"] = "暂无",
   ["fengsui_heg__xunyun"] = "勋殒",
-  [":fengsui_heg__xunyun"] = "<b>锁定技，</b>当你首次进入濒死状态时，你令伤害来源移除副将，然后你可以令一名其他同势力角色选择是否<a href='heg__hebi'>合璧</a>。",
+  [":fengsui_heg__xunyun"] = "<b>锁定技，</b>当你首次进入濒死状态时，你令伤害来源移除副将，然后你选择一名同势力角色，其可以<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__xunyun_abolishedversion"] = "勋殒",
   [":fengsui_heg__xunyun_abolishedversion"] = "<b>锁定技，</b>当你首次进入濒死状态时，你令伤害来源<a href=':fengsui_heg__abolish_deputy'>废除副将</a>，然后令一名其他同势力角色<a href='heg__hebi'>合璧</a>。",
   ["fengsui_heg__zhengchi"] = "正斥",
